@@ -1,0 +1,57 @@
+{
+    "hidden": [
+        256,
+        256,
+        256,
+        128,
+        128,
+        64
+    ],
+    "activation": "GELU",
+    "layernorm": true,
+    "dropout": 0.1,
+    "init": "xavier_normal",
+    "optimizer": "Adam",
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 512,
+    "epochs": 50,
+    "scheduler": "ReduceLROnPlateau",
+    "plateau_patience": 5,
+    "plateau_factor": 0.5,
+    "grad_clip": 1.0,
+    "lambda_data": 1.0,
+    "lambda_phys": 0.1,
+    "lambda_real": 0.05,
+    "component_weights": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+    ],
+    "seed": 42,
+    "epochs_used": 3,
+    "split": "random",
+    "tau23_weight": 1.0,
+    "n_features": 8,
+    "features": [
+        "I1_trS2",
+        "I2_trR2",
+        "I3_trS3",
+        "I4_trR2S",
+        "I5_trR2S2",
+        "q6_PoverEps",
+        "q7_ReWall",
+        "q8_dOverLt"
+    ],
+    "architecture": "PhysicsTBNN (tensor-basis reconstruction head; see paper/architecture_fix_note.md)",
+    "train_seconds": 5.753401857999961,
+    "phys_loss_normalizers": {
+        "trace": 0.0027656871147478117,
+        "pos": 0.0006914217786869529,
+        "schwarz": 1.4582186739695748e-06
+    },
+    "tuning_procedure": "Coarse grid search on the validation split: lr in {1e-2,1e-3,1e-4}, batch in {256,512,1024}, lambda_phys in {0.05,0.1,0.5}, lambda_real in {0.01,0.05,0.1}; the configuration minimizing validation total loss was selected (see scripts/tune_grid.py)."
+}

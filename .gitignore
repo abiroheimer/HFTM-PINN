@@ -32,5 +32,8 @@ Thumbs.db
 
 # Generated outputs
 openfoam_out/
-pitzDaily/
+# Ignore generated OpenFOAM results
+pitzDaily/[1-9]*/
+pitzDaily/postProcessing/
+
 sample_outputs_synthetic/

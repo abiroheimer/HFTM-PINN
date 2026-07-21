@@ -1,0 +1,36 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.pyd
+
+# Data
+data/
+checkpoints/
+outputs/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Archives
+*.zip
+*.7z
+*.tar
+*.gz
+
+# Python caches
+.pytest_cache/
+.mypy_cache/
+
+# Generated outputs
+openfoam_out/
+pitzDaily/
+sample_outputs_synthetic/
